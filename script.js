@@ -40,7 +40,16 @@ function delete_grid() {
 grid.addEventListener("mouseover", (event) => {
   const selectedCell = event.target;
   if (selectedCell.classList.contains("cell")) {
-    selectedCell.style.backgroundColor = "black";
-    selectedCell.style.borderColor = "black";
+    selectedCell.style.backgroundColor = randomize_color();
+    selectedCell.style.borderColor = selectedCell.style.backgroundColor;
   }
 });
+
+function randomize_color(){
+    const letters= '0123456789ABCDEF';
+let color = '#';
+  for (let i = 0;i < 6; i++){
+    color += letters[Math.floor(Math.random() *16)];
+  }
+  return color;
+}
