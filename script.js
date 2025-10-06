@@ -17,10 +17,18 @@ function generate_grid(){
 }
 }
 
+function reset_grid(){
+
+}
+
 function define_grid_size(){
     size =  prompt("Squares per Side", 16);
-    if (size !== NULL){
+    if (size !== null){
+        for (i = 0; i < gridSize; i++){
+            grid.replaceChildren();
+        }
         gridSize = size
+        generate_grid();
     }
 }
 
@@ -28,6 +36,7 @@ grid.addEventListener('mouseover',(event)=>{
     const selectedCell = event.target;
     if (selectedCell.classList.contains('cell')){
         selectedCell.style.backgroundColor = 'black';
+        selectedCell.style.borderColor = 'black';
     }
     
 });
