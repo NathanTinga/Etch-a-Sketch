@@ -42,6 +42,7 @@ grid.addEventListener("mouseover", (event) => {
   if (selectedCell.classList.contains("cell")) {
     selectedCell.style.backgroundColor = randomize_color();
     selectedCell.style.borderColor = selectedCell.style.backgroundColor;
+    selectedCell.style.opacity -= '-0.1';
   }
 });
 
